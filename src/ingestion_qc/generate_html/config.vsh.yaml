@@ -45,7 +45,7 @@ test_resources:
   - path: /resources_test/xenium/Prime_Mouse_Ileum_tiny/xenium_report_structure.json
 engines:
   - type: docker
-    image: node:latest
+    image: node:26
     setup:
       - type: apt
         packages:

@@ -3567,7 +3567,7 @@ meta = [
       "type" : "vsh",
       "name" : "openpipeline",
       "repo" : "openpipeline",
-      "tag" : "v4.2.0"
+      "tag" : "v5.0.0"
     },
     {
       "type" : "vsh",
@@ -3665,7 +3665,7 @@ meta = [
     {
       "type" : "docker",
       "id" : "docker",
-      "image" : "python:3.12-slim",
+      "image" : "python:3.13-slim",
       "namespace_separator" : "/",
       "setup" : [
         {
@@ -3679,10 +3679,11 @@ meta = [
           "type" : "python",
           "user" : false,
           "packages" : [
-            "anndata~=0.12.16",
+            "anndata~=0.13.4",
             "awkward",
-            "scipy~=1.17.1",
-            "mudata~=0.3.8"
+            "pandas>3",
+            "scipy~=1.18.1",
+            "mudata~=0.4.1"
           ],
           "script" : [
             "exec(\\"try:\\\\n  import zarr; from importlib.metadata import version\\\\nexcept ModuleNotFoundError:\\\\n  exit(0)\\\\nelse:  assert int(version(\\\\\\"zarr\\\\\\").partition(\\\\\\".\\\\\\")[0]) > 2\\")"
@@ -3718,7 +3719,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline_qc/openpipeline_qc/target/_private/nextflow/ingestion_qc/h5mu_to_qc_json",
     "viash_version" : "0.9.7",
-    "git_commit" : "1837a56176aae27e603b317639712e4f578342b9",
+    "git_commit" : "bac66834eb9354bcc600b371ac784080b6050077",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline_qc"
   },
   "package_config" : {
@@ -3738,7 +3739,7 @@ meta = [
         "type" : "vsh",
         "name" : "openpipeline",
         "repo" : "openpipeline",
-        "tag" : "v4.2.0"
+        "tag" : "v5.0.0"
       },
       {
         "type" : "vsh",
@@ -3862,7 +3863,7 @@ def transform_df(df):
             dtype = "integer"
         elif pd.api.types.is_float_dtype(data):
             dtype = "numeric"
-        elif pd.api.types.is_categorical_dtype(data):
+        elif isinstance(data.dtype, pd.CategoricalDtype):
             dtype = "categorical"
         else:
             raise ValueError(f"Unknown/unsupported data type for column {name}")
@@ -3964,7 +3965,7 @@ def format_required_columns(required_keys, mod_obs):
 def format_categorical_columns(mod_obs):
     # Fetch all categorical columns for grouping if no columns are provided
     if not par["obs_metadata"]:
-        metadata_obs_keys = mod_obs.select_dtypes(include=["object", "category"]).columns.tolist()
+        metadata_obs_keys = mod_obs.select_dtypes(include=["object", "category", "string"]).columns.tolist()
         if par["obs_sample_id"] in metadata_obs_keys:
             metadata_obs_keys.remove(par["obs_sample_id"])
     else:
@@ -3972,9 +3973,19 @@ def format_categorical_columns(mod_obs):
         metadata_obs_keys = [key for key in par["obs_metadata"] if key in mod_obs]
 
     for key in metadata_obs_keys:
-        if not isinstance(key, pd.CategoricalDtype):
-            logger.info(f"{key} is not a categorical dtype. Converting {key} from {mod_obs[key].dtype} to categorical dtype...")
-            mod_obs[key] = mod_obs[key].astype(str).astype("category")
+        column = mod_obs[key]
+        if not isinstance(column.dtype, pd.CategoricalDtype):
+            logger.info(f"{key} is not a categorical dtype. Converting {key} from {column.dtype} to categorical dtype...")
+            column = column.astype(str).astype("category")
+        else:
+            # Keep the category order, but store the categories as strings for the report
+            column = column.cat.rename_categories(str)
+        # Store missing values as a "nan" category, as \\`astype(str)\\` keeps them missing since pandas 3
+        if column.isna().any():
+            if "nan" not in column.cat.categories:
+                column = column.cat.add_categories("nan")
+            column = column.fillna("nan")
+        mod_obs[key] = column
 
     return metadata_obs_keys, mod_obs
 
@@ -4148,9 +4159,9 @@ def main(par):
 
         # read the necessary info
         grp_mod = file["mod"][par["modality"]]
-        mod_obs = ad.experimental.read_elem(grp_mod["obs"])
-        mod_obsm = ad.experimental.read_elem(grp_mod["obsm"])
-        uns = ad.experimental.read_elem(file["uns"])
+        mod_obs = ad.io.read_elem(grp_mod["obs"])
+        mod_obsm = ad.io.read_elem(grp_mod["obsm"])
+        uns = ad.io.read_elem(file["uns"])
 
         # close the h5mu file
         file.close()

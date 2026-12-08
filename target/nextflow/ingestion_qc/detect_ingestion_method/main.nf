@@ -3200,7 +3200,7 @@ meta = [
       "type" : "vsh",
       "name" : "openpipeline",
       "repo" : "openpipeline",
-      "tag" : "v4.2.0"
+      "tag" : "v5.0.0"
     },
     {
       "type" : "vsh",
@@ -3298,7 +3298,7 @@ meta = [
     {
       "type" : "docker",
       "id" : "docker",
-      "image" : "python:3.12-slim",
+      "image" : "python:3.13-slim",
       "namespace_separator" : "/",
       "setup" : [
         {
@@ -3312,10 +3312,11 @@ meta = [
           "type" : "python",
           "user" : false,
           "packages" : [
-            "anndata~=0.12.16",
+            "anndata~=0.13.4",
             "awkward",
-            "scipy~=1.17.1",
-            "mudata~=0.3.8"
+            "pandas>3",
+            "scipy~=1.18.1",
+            "mudata~=0.4.1"
           ],
           "script" : [
             "exec(\\"try:\\\\n  import zarr; from importlib.metadata import version\\\\nexcept ModuleNotFoundError:\\\\n  exit(0)\\\\nelse:  assert int(version(\\\\\\"zarr\\\\\\").partition(\\\\\\".\\\\\\")[0]) > 2\\")"
@@ -3351,7 +3352,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline_qc/openpipeline_qc/target/nextflow/ingestion_qc/detect_ingestion_method",
     "viash_version" : "0.9.7",
-    "git_commit" : "1837a56176aae27e603b317639712e4f578342b9",
+    "git_commit" : "bac66834eb9354bcc600b371ac784080b6050077",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline_qc"
   },
   "package_config" : {
@@ -3371,7 +3372,7 @@ meta = [
         "type" : "vsh",
         "name" : "openpipeline",
         "repo" : "openpipeline",
-        "tag" : "v4.2.0"
+        "tag" : "v5.0.0"
       },
       {
         "type" : "vsh",
@@ -3454,9 +3455,9 @@ def main(par):
     # read h5mu file
     with h5py.File(par["input"], "r") as file:
         mod = file["mod"][par["modality"]]
-        uns = ad.experimental.read_elem(file["uns"])
-        mod_obs = ad.experimental.read_elem(mod["obs"])
-        mod_uns = ad.experimental.read_elem(mod["uns"])
+        uns = ad.io.read_elem(file["uns"])
+        mod_obs = ad.io.read_elem(mod["obs"])
+        mod_uns = ad.io.read_elem(mod["uns"])
 
     # detect ingestion method
     ingestion_methods = {

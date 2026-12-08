@@ -3240,7 +3240,7 @@ meta = [
       "type" : "vsh",
       "name" : "openpipeline",
       "repo" : "openpipeline",
-      "tag" : "v4.2.0"
+      "tag" : "v5.0.0"
     },
     {
       "type" : "vsh",
@@ -3338,7 +3338,7 @@ meta = [
     {
       "type" : "docker",
       "id" : "docker",
-      "image" : "node:latest",
+      "image" : "node:26",
       "namespace_separator" : "/",
       "setup" : [
         {
@@ -3363,7 +3363,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline_qc/openpipeline_qc/target/nextflow/ingestion_qc/generate_html",
     "viash_version" : "0.9.7",
-    "git_commit" : "1837a56176aae27e603b317639712e4f578342b9",
+    "git_commit" : "bac66834eb9354bcc600b371ac784080b6050077",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline_qc"
   },
   "package_config" : {
@@ -3383,7 +3383,7 @@ meta = [
         "type" : "vsh",
         "name" : "openpipeline",
         "repo" : "openpipeline",
-        "tag" : "v4.2.0"
+        "tag" : "v5.0.0"
       },
       {
         "type" : "vsh",

@@ -23,7 +23,7 @@ def test_cellranger(run_component, tmp_path):
 
     assert os.path.exists(output), "Output file was not created"
     with h5py.File (output, "r") as out_file:
-        uns = ad.experimental.read_elem(out_file["uns"])
+        uns = ad.io.read_elem(out_file["uns"])
         assert uns["ingestion_method"] == "cellranger_multi", "cellranger_multi not detected"
 
 
@@ -39,7 +39,7 @@ def test_xenium(run_component, tmp_path):
 
     assert os.path.exists(output), "Output file was not created"
     with h5py.File (output, "r") as out_file:
-        uns = ad.experimental.read_elem(out_file["uns"])
+        uns = ad.io.read_elem(out_file["uns"])
         assert uns["ingestion_method"] == "xenium", "xenium not detected"
 
 
@@ -55,7 +55,7 @@ def test_cosmx(run_component, tmp_path):
 
     assert os.path.exists(output), "Output file was not created"
     with h5py.File (output, "r") as out_file:
-        uns = ad.experimental.read_elem(out_file["uns"])
+        uns = ad.io.read_elem(out_file["uns"])
         assert uns["ingestion_method"] == "cosmx", "cosmx not detected"
 
 

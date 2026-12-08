@@ -447,21 +447,21 @@ function ViashDockerfile {
 
   if [[ "$engine_id" == "docker" ]]; then
     cat << 'VIASHDOCKER'
-FROM python:3.12-slim
+FROM python:3.13-slim
 ENTRYPOINT []
 RUN apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get install -y procps && \
   rm -rf /var/lib/apt/lists/*
 
 RUN pip install --upgrade pip && \
-  pip install --upgrade --no-cache-dir "anndata~=0.12.16" "awkward" "scipy~=1.17.1" "mudata~=0.3.8" && \
+  pip install --upgrade --no-cache-dir "anndata~=0.13.4" "awkward" "pandas>3" "scipy~=1.18.1" "mudata~=0.4.1" && \
   python -c 'exec("try:\n  import zarr; from importlib.metadata import version\nexcept ModuleNotFoundError:\n  exit(0)\nelse:  assert int(version(\"zarr\").partition(\".\")[0]) > 2")'
 
 LABEL org.opencontainers.image.authors="Dorien Roosen, Weiwei Schultz"
 LABEL org.opencontainers.image.description="Companion container for running component ingestion_qc detect_ingestion_method"
-LABEL org.opencontainers.image.created="2026-10-16T08:44:44Z"
+LABEL org.opencontainers.image.created="2026-12-08T13:13:39Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline_qc"
-LABEL org.opencontainers.image.revision="1837a56176aae27e603b317639712e4f578342b9"
+LABEL org.opencontainers.image.revision="bac66834eb9354bcc600b371ac784080b6050077"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER
@@ -1128,9 +1128,9 @@ def main(par):
     # read h5mu file
     with h5py.File(par["input"], "r") as file:
         mod = file["mod"][par["modality"]]
-        uns = ad.experimental.read_elem(file["uns"])
-        mod_obs = ad.experimental.read_elem(mod["obs"])
-        mod_uns = ad.experimental.read_elem(mod["uns"])
+        uns = ad.io.read_elem(file["uns"])
+        mod_obs = ad.io.read_elem(mod["obs"])
+        mod_uns = ad.io.read_elem(mod["uns"])
 
     # detect ingestion method
     ingestion_methods = {

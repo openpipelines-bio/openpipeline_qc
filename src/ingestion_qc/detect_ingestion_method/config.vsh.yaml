@@ -45,7 +45,7 @@ test_resources:
   - path: /resources_test/xenium/Prime_Mouse_Ileum_tiny/Prime_Mouse_Ileum_tiny.h5mu
 engines:
   - type: docker
-    image: python:3.12-slim
+    image: python:3.13-slim
     setup:
       - type: apt
         packages:
