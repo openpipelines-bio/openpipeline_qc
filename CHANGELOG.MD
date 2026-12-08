@@ -12,6 +12,8 @@
 
 ## MINOR CHANGES
 
+* `src/ingestion_qc/detect_ingestion_method`: Clarify in the description that Visium data is not detected and fix typos in the argument descriptions (PR #33).
+
 * `src/ingestion_qc/h5mu_to_qc_json`, `src/ingestion_qc/detect_ingestion_method`: Bump the base image to `python:3.13-slim` (PR #32).
 
 * `src/ingestion_qc/generate_html`: Pin the base image to `node:26` instead of `node:latest` (PR #32).
