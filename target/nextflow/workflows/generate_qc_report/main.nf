@@ -3664,7 +3664,7 @@ meta = [
     "engine" : "native",
     "output" : "/home/runner/work/openpipeline_qc/openpipeline_qc/target/nextflow/workflows/generate_qc_report",
     "viash_version" : "0.9.7",
-    "git_commit" : "bac66834eb9354bcc600b371ac784080b6050077",
+    "git_commit" : "07e39025c798526d039d70f0f4319cda4f15acb6",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline_qc"
   },
   "package_config" : {

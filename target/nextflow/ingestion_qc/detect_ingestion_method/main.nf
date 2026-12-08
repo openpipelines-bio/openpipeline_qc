@@ -3092,7 +3092,7 @@ meta = [
         {
           "type" : "file",
           "name" : "--input",
-          "description" : "The input h5mu file(s)",
+          "description" : "The input h5mu file",
           "example" : [
             "path/to/file.h5mu"
           ],
@@ -3123,7 +3123,7 @@ meta = [
         {
           "type" : "string",
           "name" : "--output_uns_ingestion_method",
-          "description" : "The .uns field in which to store the exprimental setup. Values stored are `cellranger_multi`, `xenium` or `cosmx`.",
+          "description" : "The .uns field in which to store the experimental setup. Values stored are `cellranger_multi`, `xenium` or `cosmx`.",
           "default" : [
             "ingestion_method"
           ],
@@ -3165,7 +3165,7 @@ meta = [
       "dest" : "nextflow_labels.config"
     }
   ],
-  "description" : "Detects the ingestion method of a dataset.\nCurrently detects either 10X CellRanger Multi, 10X Xenium or Nanostring CosMx, but can be extended to other technologies upon request.\n",
+  "description" : "Detects the ingestion method of a dataset.\nCurrently detects either 10X CellRanger Multi, 10X Xenium or Nanostring CosMx, but can be extended to other technologies upon request.\n10X Visium data is not detected, even though the QC report supports it.\n",
   "test_resources" : [
     {
       "type" : "python_script",
@@ -3352,7 +3352,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline_qc/openpipeline_qc/target/nextflow/ingestion_qc/detect_ingestion_method",
     "viash_version" : "0.9.7",
-    "git_commit" : "bac66834eb9354bcc600b371ac784080b6050077",
+    "git_commit" : "07e39025c798526d039d70f0f4319cda4f15acb6",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline_qc"
   },
   "package_config" : {
