@@ -3,6 +3,8 @@ import os
 import json
 import sys
 import numpy as np
+import pandas as pd
+import mudata as mu
 
 ## VIASH START
 meta = {
@@ -177,6 +179,49 @@ def test_cosmx_execution(run_component, tmp_path):
         assert output_json_dict[key].keys() == {"num_rows", "num_cols", "min_total_counts", "min_num_nonzero_vars", "columns"}
         for col in output_json_dict[key]["columns"]:
             assert {"name", "dtype", "data"}.issubset(col.keys())
+
+
+@pytest.mark.parametrize("obs_metadata", [None, ["meta_with_missing", "meta_int_ordered"]])
+def test_metadata_categories(run_component, tmp_path, obs_metadata):
+    input_path = tmp_path / "input.h5mu"
+    output_json_path = tmp_path / "output.json"
+    output_reporting_json_path = tmp_path / "output_reporting.json"
+
+    mdata = mu.read_h5mu(meta["resources_dir"] + "/resources_test/cellranger/10x_5k_anticmv/5k_human_antiCMV_T_TBNK_connect_10k.h5mu")
+    obs = mdata.mod["rna"].obs
+    values = ["a", "b", None]
+    obs["meta_with_missing"] = pd.Categorical([values[i % len(values)] for i in range(obs.shape[0])])
+    int_values = [2, 10, 1]
+    obs["meta_int_ordered"] = pd.Categorical(
+        [int_values[i % len(int_values)] for i in range(obs.shape[0])],
+        categories=int_values,
+    )
+    mdata.write_h5mu(input_path)
+
+    args = [
+        "--input", input_path,
+        "--ingestion_method", "cellranger_multi",
+        "--output", output_json_path,
+        "--output_reporting_json", output_reporting_json_path
+    ]
+    if obs_metadata:
+        args += ["--obs_metadata", ";".join(obs_metadata)]
+    run_component(args)
+
+    with open(output_json_path, "r") as f:
+        output_json_dict = json.load(f)
+
+    columns = {col["name"]: col for col in output_json_dict["cell_rna_stats"]["columns"]}
+    assert "meta_with_missing" in columns
+    column = columns["meta_with_missing"]
+    assert column["dtype"] == "categorical"
+    assert set(column["categories"]) == {"a", "b", "nan"}
+    assert min(column["data"]) >= 0, "Missing values should be stored as the 'nan' category"
+
+    assert "meta_int_ordered" in columns
+    column = columns["meta_int_ordered"]
+    assert column["dtype"] == "categorical"
+    assert column["categories"] == ["2", "10", "1"], "Category order should be kept, with categories as strings"
 
 
 if __name__ == "__main__":
