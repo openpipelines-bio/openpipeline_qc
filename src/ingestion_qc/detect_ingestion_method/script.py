@@ -28,9 +28,9 @@ def main(par):
     # read h5mu file
     with h5py.File(par["input"], "r") as file:
         mod = file["mod"][par["modality"]]
-        uns = ad.experimental.read_elem(file["uns"])
-        mod_obs = ad.experimental.read_elem(mod["obs"])
-        mod_uns = ad.experimental.read_elem(mod["uns"])
+        uns = ad.io.read_elem(file["uns"])
+        mod_obs = ad.io.read_elem(mod["obs"])
+        mod_uns = ad.io.read_elem(mod["uns"])
 
     # detect ingestion method
     ingestion_methods = {
