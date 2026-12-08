@@ -1,3 +1,23 @@
+# openpipeline_qc x.x.x
+
+## MAJOR CHANGES
+
+* Bump OpenPipeline dependency to v5.0.0. Relevant updates include `correction/cellbender_remove_background` now installing `cellbender` 0.4.0 from PyPI (PR #32).
+
+* Bump anndata to 0.13.4, mudata to 0.4.1, pandas to 3 and scipy to 1.18.1 (PR #32).
+
+## BUG FIX
+
+* `src/ingestion_qc/h5mu_to_qc_json`: Metadata columns that were already categorical were always converted to strings, because the dtype check used the column name instead of the column. Categorical columns now keep their category order, with the categories stored as strings. Missing values in metadata columns are now stored as a `nan` category with both `pandas` 2 and 3 (PR #32).
+
+## MINOR CHANGES
+
+* `src/ingestion_qc/h5mu_to_qc_json`, `src/ingestion_qc/detect_ingestion_method`: Bump the base image to `python:3.13-slim` (PR #32).
+
+* `src/ingestion_qc/generate_html`: Pin the base image to `node:26` instead of `node:latest` (PR #32).
+
+* `src/ingestion_qc/h5mu_to_qc_json`, `src/ingestion_qc/detect_ingestion_method`: Replace the deprecated `anndata.experimental.read_elem` and `pandas.api.types.is_categorical_dtype` functions (PR #32)s.
+
 # openpipeline_qc 0.5.0
 
 ## MINOR CHANGES
@@ -17,7 +37,7 @@
 
 ## MAJOR CHANGES
 
-* Bump OpenPipeline dependency to v4.1.0, relevant updates include major changes to memory consumption and runtimes for and support for MuData encoded in Zarr format for `calculate_qc_metrics` (PR #24). 
+* Bump OpenPipeline dependency to v4.1.0, relevant updates include major changes to memory consumption and runtimes for and support for MuData encoded in Zarr format for `calculate_qc_metrics` (PR #24).
 
 * Bump CraftBox dependency to v0.3.2, relevant updates include support for symbolic link preservation for `move_files_to_directory` (PR #24).
 
