@@ -3363,7 +3363,7 @@ meta = [
     "engine" : "docker",
     "output" : "/home/runner/work/openpipeline_qc/openpipeline_qc/target/nextflow/ingestion_qc/generate_html",
     "viash_version" : "0.9.7",
-    "git_commit" : "07e39025c798526d039d70f0f4319cda4f15acb6",
+    "git_commit" : "98e0df3617d1cd7f4d6c79451cbd95831bf2fe38",
     "git_remote" : "https://github.com/openpipelines-bio/openpipeline_qc"
   },
   "package_config" : {

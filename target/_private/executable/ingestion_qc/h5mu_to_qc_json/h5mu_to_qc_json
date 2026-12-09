@@ -461,9 +461,9 @@ RUN pip install --upgrade pip && \
 
 LABEL org.opencontainers.image.authors="Jakub Majercik, Dorien Roosen, Robrecht Cannoodt, Weiwei Schultz"
 LABEL org.opencontainers.image.description="Companion container for running component ingestion_qc h5mu_to_qc_json"
-LABEL org.opencontainers.image.created="2026-12-08T14:10:19Z"
+LABEL org.opencontainers.image.created="2026-12-09T09:14:58Z"
 LABEL org.opencontainers.image.source="https://github.com/openpipelines-bio/openpipeline_qc"
-LABEL org.opencontainers.image.revision="07e39025c798526d039d70f0f4319cda4f15acb6"
+LABEL org.opencontainers.image.revision="98e0df3617d1cd7f4d6c79451cbd95831bf2fe38"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER
