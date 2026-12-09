@@ -5,6 +5,7 @@ target: target
 
 name: openpipeline_qc
 organization: openpipelines-bio
+version: v0.6.0
 
 links:
   repository: https://github.com/openpipelines-bio/openpipeline_qc
